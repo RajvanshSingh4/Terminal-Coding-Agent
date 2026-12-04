@@ -30,7 +30,7 @@ def test_get_file_content_large_file(tmp_path):
 def test_get_file_content_empty_file(tmp_path):
     working_dir = tmp_path
         
-    file = (working_dir/"lorem.txt").touch()
+    (working_dir/"lorem.txt").touch()
 
     expected_result = ""
     actual_result = get_file_content(working_dir, "lorem.txt")
@@ -45,6 +45,7 @@ def test_get_file_content_file_outside_working_directory(tmp_path):
     actual_result = get_file_content(working_dir, "/bin")
 
     assert actual_result == expected_result
+
 
 def test_get_file_content_not_a_file(tmp_path):
     working_dir = tmp_path

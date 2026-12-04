@@ -6,9 +6,6 @@ def get_files_info(working_directory, directory="."):
     abs_dir = os.path.abspath(os.path.join(working_directory, directory))
     # print(abs_dir)
 
-    if not os.path.exists(abs_dir):
-        return f"Error: {directory} is not in the working directory"
-
     try:
         common_path = os.path.commonpath([abs_working_dir, abs_dir])
         # print(common_path)
@@ -16,6 +13,9 @@ def get_files_info(working_directory, directory="."):
         return "Error: Cannot access outside working directory"
 
     if common_path != abs_working_dir:
+        return f"Error: {directory} is not in the working directory"
+
+    if not os.path.exists(abs_dir):
         return f"Error: {directory} is not in the working directory"
 
     final_response = ""

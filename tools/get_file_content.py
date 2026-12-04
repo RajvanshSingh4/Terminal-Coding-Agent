@@ -6,13 +6,13 @@ def get_file_content(working_directory, file_path):
     abs_file_path = os.path.abspath(os.path.join(working_directory, file_path))
     print(abs_file_path)
 
-    if not os.path.exists(abs_file_path):
-        return f'Cannot read "{file_path}" as its outside the permitted working directory'
-
     common_path = os.path.commonpath([abs_working_dir, abs_file_path])
 
     if common_path != abs_working_dir:
         return  f'Cannot read "{file_path}" as its outside the permitted working directory'
+
+    if not os.path.exists(abs_file_path):
+        return f'Cannot read "{file_path}" as its outside the permitted working directory'
 
     if not os.path.isfile(abs_file_path):
         return f'Error: File not found or is not a regular file: "{file_path}"'
