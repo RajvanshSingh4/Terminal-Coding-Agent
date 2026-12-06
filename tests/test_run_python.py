@@ -98,10 +98,19 @@ def test_run_python_file_inside_directory_args(tmp_path):
     assert actual_result == expected_result
 
 
-def test_run_python_file_outside_working_directory1(tmp_path):
+def test_run_python_file_outside_working_directory(tmp_path):
     working_directory = tmp_path
 
     expected_result = 'Error: Cannot execute "../main.py" as it is outside the permitted working directory'
     actual_result = run_python(working_directory, "../main.py")
+
+    assert actual_result == expected_result
+
+
+def test_run_python_file_does_not_exist(tmp_path):
+    working_directory = tmp_path
+
+    expected_result = 'Error: "nonexistent.py" does not exist or is not a regular file'
+    actual_result = run_python(working_directory, "nonexistent.py")
 
     assert actual_result == expected_result
