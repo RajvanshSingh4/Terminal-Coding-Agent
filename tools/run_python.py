@@ -1,12 +1,38 @@
 import os
 import subprocess
 
+schema_run_python = {
+    "type": "function",
+    "name": "run_python",
+    "description": "Executes a Python file within the permitted working directory and returns its standard output and error information.",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "file_path": {
+                "type": "string",
+                "description": "Path of the Python file to execute, relative to the working directory."
+            },
+            "args": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "description": "Command-line arguments to pass to the Python file. Each argument must be a separate string. For example, use ['3 + 5'] to pass a calculator expression as one argument."
+            }
+        },
+        "required": ["file_path"],
+        "additionalProperties": False
+    },
+    "strict": False
+}
+
+
 def run_python(working_directory, file_path, args=None):
     try:
         abs_working_dir = os.path.abspath(working_directory)
-        print(abs_working_dir)
+        # print(abs_working_dir)
         abs_file_path = os.path.abspath(os.path.join(working_directory, file_path))
-        print(abs_file_path)
+        # print(abs_file_path)
 
         common_path = os.path.commonpath([abs_working_dir, abs_file_path])
 

@@ -1,5 +1,23 @@
 import os
 
+schema_get_files_info = {
+    "type": "function",
+    "name": "get_files_info",
+    "description": "Lists files and directories in a specified directory, including their sizes and whether each entry is a directory. Defaults to the working directory if no directory is specified.",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "directory": {
+                "type": "string",
+                "description": "Directory to list, relative to the working directory. Defaults to the working directory itself."
+            }
+        },
+        "additionalProperties": False
+    },
+    "strict": False
+}
+
+
 def get_files_info(working_directory, directory="."):
     abs_working_dir = os.path.abspath(working_directory)
     # print(abs_working_dir)
