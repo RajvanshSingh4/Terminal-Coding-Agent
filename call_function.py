@@ -35,7 +35,7 @@ def call_function(tool_call, verbose: bool = False) -> dict:
 
     if function_to_call is None:
         return {
-        "role": "function_call_output",
+        "type": "function_call_output",
         "call_id": tool_call.call_id,
         "output": f"Error: Unknown function: {function_name}",
         }
@@ -44,7 +44,7 @@ def call_function(tool_call, verbose: bool = False) -> dict:
     # print(result)
 
     return {
-    "role": "function_call_output",
+    "type": "function_call_output",
     "call_id": tool_call.call_id,
     "output": result,
     }
