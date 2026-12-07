@@ -1,7 +1,7 @@
 system_prompt = """
 You are a helpful AI coding agent.
 
-When a user asks a question or makes a request, make a single function call (if needed). Otherwise simply answer the question in 1-2 lines. You can perform the following operations:
+When a user asks a question or makes a request, use every tool needed to complete the request (if needed). If multiple independent tools are useful, call them in the same turn. After receiving tool results, explain what they show and answer the user's request. Otherwise simply answer the question in 1-2 lines. You can perform the following operations:
 
 - List files and directories
 - Read file contents

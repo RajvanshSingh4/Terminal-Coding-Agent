@@ -26,47 +26,45 @@ def main():
 
     prompt = sys.argv[1]
 
-    conversation = client.conversations.create()
-    # print(conversation.id)
+    max_iter = 20
+    memory = [{"role": "user", "content": prompt}]
 
-    response = client.responses.create(
-    model= "gpt-5-nano",
-    instructions=system_prompt,
-    conversation=conversation.id,
-    tools=llm_available_functions,
-    input=prompt
-    )
-
-    # print(conversation.id)
-    # items = client.conversations.items.list(conversation_id=conversation.id)
-    # print(items.data)
-
-    function_calls = [item for item in response.output if item.type == "function_call"]
-    
-    if not verbose_flag:
-        if function_calls:
-            for tool_call in function_calls:
-                result_message = call_function(tool_call, verbose_flag)
-                if result_message["content"] == "":
-                    raise Exception("Function returned empty output")
-                else:
-                    print(f"-> {result_message['content']}")
-        else:
-            print(response.output_text)
-    else:
+    if verbose_flag:
         print(f"User Prompt: {prompt}")
-              
-        if function_calls:
-            for tool_call in function_calls:
-                result_message = call_function(tool_call, verbose_flag)
-                if result_message["content"] == "":
-                    raise Exception("Function returned empty output")
+
+    for i in range(0, max_iter):
+        try:
+            response = client.responses.create(
+                model= "gpt-5-nano",
+                instructions= system_prompt,
+                tools= llm_available_functions,
+                input= memory
+                )
+
+            memory.extend(response.output)
+
+            function_calls = [item for item in response.output if item.type == "function_call"]
+            
+            if function_calls:
+                for tool_call in function_calls:
+                    result_message = call_function(tool_call, verbose_flag)
+                    memory.append(result_message)
+                    if result_message["output"] == "":
+                        raise Exception("Function returned empty output")
+                    else:
+                        print(f"-> {result_message['output']}")
+            else:
+                if verbose_flag:
+                    print(f"Assistant Output: {response.output_text}")
+                    
+                    print(f"Input Tokens: {response.usage.input_tokens}")
+                    print(f"Output Tokens: {response.usage.output_tokens}")
+                    break
                 else:
-                    print(f"-> {result_message['content']}")
-        else:
-            print(f"Assistant Output: {response.output_text}")
-
-        print(f"Input Tokens: {response.usage.input_tokens}")
-        print(f"Output Tokens: {response.usage.output_tokens}")
-
+                    print(response.output_text)
+                    break    
+        except Exception as e:
+            return f"Error: {e}"
+    else:
+        return (f"Maximum iterations ({max_iter}) reached.")
 main()
